@@ -1,14 +1,14 @@
-const categories = [...document.querySelectorAll('.categories a')];
+const categories = [...document.querySelectorAll('aside a')];
 const groups = [...document.querySelectorAll('.group')];
 
 function selectCategory(hash, scroll) {
-  const current = groups.find(group => '#' + group.id === hash) || groups[0];
-  for (const group of groups) group.hidden = group !== current;
+  const current = groups.find(group => '#' + group.id === hash);
+  for (const group of groups) group.hidden = Boolean(current && group !== current);
   for (const link of categories) {
-    if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'true');
+    if (link.hash === (current ? '#' + current.id : '#all')) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   }
-  if (scroll) current.scrollIntoView({block: 'start'});
+  if (scroll) (current || document.getElementById('all')).scrollIntoView({block: 'start'});
 }
 
 for (const link of categories) {
